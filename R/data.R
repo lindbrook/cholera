@@ -556,7 +556,7 @@
 #'  \describe{
 #'     \item{\code{case}}{numeric case ID}
 #'     \item{\code{cart.x}}{Cartestian x-coordinate}
-#'     \item{\code{cart.y}}{Cartestiany-coordinate}
+#'     \item{\code{cart.y}}{Cartestian y-coordinate}
 #'     \item{\code{lon}}{longitude}
 #'     \item{\code{lat}}{latitude}
 #'  }

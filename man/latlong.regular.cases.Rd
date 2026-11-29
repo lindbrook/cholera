@@ -9,7 +9,7 @@ A data frame with 4 variables that records the position of 20,005 "expected" cas
  \describe{
     \item{\code{case}}{numeric case ID}
     \item{\code{cart.x}}{Cartestian x-coordinate}
-    \item{\code{cart.y}}{Cartestiany-coordinate}
+    \item{\code{cart.y}}{Cartestian y-coordinate}
     \item{\code{lon}}{longitude}
     \item{\code{lat}}{latitude}
  }
