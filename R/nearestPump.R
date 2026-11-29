@@ -65,7 +65,7 @@ nearestPump <- function(pump.select = NULL, metric = "walking",
     vars <- c("lon", "lat")
     egos <- nodes[nodes$case != 0, ]
     egos <- egos[order(egos$case), ]
-    alters <- nodes[nodes$pump != 0, ]
+    alters <- nodes[nodes$pump %in% p.sel, ]
     alters <- alters[order(alters$pump), ]
 
     idx <- seq_len(nrow(egos))
