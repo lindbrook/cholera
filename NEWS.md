@@ -1,3 +1,9 @@
+# cholera 0.9.1.9205
+
+- fix alters with p.sel in nearestPump(latlong = TRUE).
+- update package documents for #1074.
+
+
 # cholera 0.9.1.9204
 
 - use pearl.string.snow.latlong.
