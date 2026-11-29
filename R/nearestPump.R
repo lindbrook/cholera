@@ -75,7 +75,7 @@ nearestPump <- function(pump.select = NULL, metric = "walking",
         ds <- geosphere::distGeo(egos[i, vars], alters[, vars])
         sel <- which.min(ds)
         d <- ds[sel]
-        p <- alters$pump[sel]
+        p <- p.sel[sel]
         data.frame(pump = p, d = d)
       }, mc.cores = cores)
 
@@ -102,7 +102,7 @@ nearestPump <- function(pump.select = NULL, metric = "walking",
         weights = edges$d)
 
       sel <- apply(ds, 1, which.min)
-      p <- alters$pump[sel]
+      p <- p.sel[sel]
 
       d <- vapply(seq_along(sel), function(i) ds[i, sel[i]], numeric(1L))
 
