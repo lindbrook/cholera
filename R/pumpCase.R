@@ -31,7 +31,7 @@ pumpCase.euclidean <- function(x, case = "anchor") {
 }
 
 #' @export
-pumpCase.euclidean_latlong <- function(x, case = "anchor") {
+pumpCase.euclideanLatlong <- function(x, case = "anchor") {
   census <- lapply(x$statistic.data, function(x) which(x == 1))
   if (case == "anchor") {
     census <- lapply(census, function(x) {

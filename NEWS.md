@@ -1,3 +1,8 @@
+# cholera 0.9.1.9207
+
+- amend class "euclidean_latlong"" to "euclideanLatlong"" in pumpCase().
+
+
 # cholera 0.9.1.9206
 
 - archive rectangleFilter() and rectangle.filter.
