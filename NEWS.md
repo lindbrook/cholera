@@ -1,3 +1,8 @@
+# cholera 0.9.1.9206
+
+- archive rectangleFilter() and rectangle.filter.
+
+
 # cholera 0.9.1.9205
 
 - fix alters with p.sel in nearestPump(latlong = TRUE).
