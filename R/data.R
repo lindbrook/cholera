@@ -245,17 +245,6 @@
 #' @docType data
 "ortho.proj.pump.vestry"
 
-#' Rectangular filter data.
-#'
-#' Coordinates to filter out frame shadow using sp::point.in.polygon().
-#' @format A data frame with 2 variables and 4 observations.
-#'  \describe{
-#'     \item{\code{x}}{longitude}
-#'     \item{\code{y}}{latitude}
-#'  }
-#' @docType data
-"rectangle.filter"
-
 #' Plague pit coordinates.
 #'
 #' Coordinates for polygon() or sp::Polygon(). In progress.
