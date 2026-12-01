@@ -46,6 +46,15 @@ pumpCase.euclideanLatlong <- function(x, case = "anchor") {
   out
 }
 
+#' @export
+pumpCase.snow <- function(x, case = "anchor") {
+  if (case == "anchor") {
+    list(inside = x$snow.anchors,
+         outside = setdiff(cholera::fatalities.anchor$anchor, x$snow.anchors))
+  } else if (case == "fatality") {
+    sel <- cholera::anchor.case$anchor %in% x$snow.anchors
+    list(inside = sort(cholera::anchor.case[sel, "case"]),
+         outside = sort(cholera::anchor.case[!sel, "case"]))
   } else if (!case %in% c("anchor", "fatality")) {
     stop('case must be "anchor" or "fatality".', call. = FALSE)
   }
