@@ -1,3 +1,8 @@
+# cholera 0.9.1.9210
+
+- add pumpCase.snow().
+
+
 # cholera 0.9.1.9209
 
 - amend output of pumpCase.euclideanLatlong().
