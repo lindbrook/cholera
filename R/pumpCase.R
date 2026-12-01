@@ -34,15 +34,18 @@ pumpCase.euclidean <- function(x, case = "anchor") {
 
 #' @export
 pumpCase.euclideanLatlong <- function(x, case = "anchor") {
-  census <- lapply(x$statistic.data, function(x) which(x == 1))
+  out <- lapply(x$statistic.data, function(x) which(x == 1))
+  out <- out[vapply(out, length, integer(1L)) > 0]
   if (case == "anchor") {
-    census <- lapply(census, function(x) {
+    out <- lapply(out, function(x) {
       x[x %in% cholera::fatalities.anchor$anchor]
     })
-  census
   } else if (!case %in% c("anchor", "fatality")) {
     stop('case must be "anchor" or "fatality".', call. = FALSE)
   }
+  out
+}
+
   } else if (!case %in% c("anchor", "fatality")) {
     stop('case must be "anchor" or "fatality".', call. = FALSE)
   }
