@@ -242,7 +242,7 @@ plot.snow <- function(x, type = "area.polygons", snow.cases = FALSE,
         reg.cases <- cholera::regular.cases
       }
 
-      # manual fix of travelling salesman solution
+      # manual fix of traveling salesman solution
 
       if (isFALSE(x$latlong)) {
         # fix long strings and set counter-cloackwise orientation

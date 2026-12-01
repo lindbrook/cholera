@@ -3,7 +3,7 @@
 \docType{data}
 \name{pearl.string.snow}
 \alias{pearl.string.snow}
-\title{Travelling salesman solution for periphery.cases for Snow neighborhood.}
+\title{Traveling salesman solution for periphery.cases for Snow neighborhood.}
 \format{
 A vector of 205 "expected" nominal cases.
  \describe{
@@ -14,6 +14,6 @@ A vector of 205 "expected" nominal cases.
 pearl.string.snow
 }
 \description{
-Travelling salesman solution for periphery.cases for Snow neighborhood.
+Traveling salesman solution for periphery.cases for Snow neighborhood.
 }
 \keyword{datasets}

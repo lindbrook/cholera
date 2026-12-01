@@ -573,7 +573,7 @@
 #' @docType data
 "nominal.latlong"
 
-#' Travelling salesman solution for periphery.cases for Snow neighborhood.
+#' Traveling salesman solution for periphery.cases for Snow neighborhood.
 #'
 #' @format A vector of 205 "expected" nominal cases.
 #'  \describe{
@@ -582,7 +582,7 @@
 #' @docType data
 "pearl.string.snow"
 
-#' Travelling salesman solution for periphery.cases for Snow neighborhood (latlong).
+#' Traveling salesman solution for periphery.cases for Snow neighborhood (latlong).
 #'
 #' @format A vector of 213 "expected" nominal cases.
 #'  \describe{
