@@ -1,3 +1,8 @@
+# cholera 0.9.1.9209
+
+- amend output of pumpCase.euclideanLatlong().
+
+
 # cholera 0.9.1.9208
 
 - amend stop()'s in pumpCase.euclidean() and pumpCase.euclideanLatlong().
