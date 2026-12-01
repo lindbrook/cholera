@@ -28,8 +28,8 @@
   of the Broad Street pump.
 - Adds two aggregate time series fatalities data sets, taken from the
   Vestry report.
-- Support for parallel computation on Linux and macOS; limited support
-  for Windows.
+- Support for parallel computation on Linux and macOS; no support for 
+  Windows or for Positron regardless of platform.
 - Version \>= 0.9.1, offers provisional support for (georeferenced)
   longitude and latitude for data and functions. [Details
   below](#longitude-and-latitude).
