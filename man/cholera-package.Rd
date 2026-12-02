@@ -18,7 +18,7 @@ Amend errors, augment data and aid analysis of John Snow's map of the 1854 Londo
 \item Appends actual street names to roads data.
 \item Includes the revised pump data used in the second version of Snow's map from the Vestry report, which includes the "correct" location of the Broad Street pump.
 \item Adds two different aggregate time series fatalities data sets, taken from the Vestry report.
-\item Support for parallel computation on Linux and macOS; limited support for Windows.
+\item Support for parallel computation on Linux and macOS; no support for Windows or for Positron regardless of platform.
 \item Version >= 0.9.1, offers provisional support for (georeferenced) longitude and latitude for data and functions.
 }
 
