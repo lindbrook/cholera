@@ -1,1085 +1,137 @@
-# cholera 0.9.1.9210
-
-- add pumpCase.snow().
-
-
-# cholera 0.9.1.9209
-
-- amend output of pumpCase.euclideanLatlong().
-
-
-# cholera 0.9.1.9208
-
-- amend stop()'s in pumpCase.euclidean() and pumpCase.euclideanLatlong().
-
-
-# cholera 0.9.1.9207
-
-- amend class "euclidean_latlong"" to "euclideanLatlong"" in pumpCase().
-
-
-# cholera 0.9.1.9206
-
-- archive rectangleFilter() and rectangle.filter.
-
-
-# cholera 0.9.1.9205
-
-- fix alters with p.sel in nearestPump(latlong = TRUE).
-- update package documents for #1074.
-
-
-# cholera 0.9.1.9204
-
-- use pearl.string.snow.latlong.
-
-
-# cholera 0.9.1.9203
-
-- add manual fix for traveling salesman solution for latlong Snow neighborhood.
-
-
-# cholera 0.9.1.9202
-
-- add pearl.string.snow.latlong.
-
-
-# cholera 0.9.1.9201
-
-- copyedit README and Parallelization vignette.
-
-
-# cholera 0.9.1.9200
-
-- remove unneeded order() in neighborhoodWalking().
-
-
-# cholera 0.9.1.9199
-
-- set squareCenter(latlong = TRUE) for addLandmarkSquares(latlong = TRUE).
-
-
-# cholera 0.9.1.9198
-
-- remove isoPoints() and isoVertices() prototypes.
-
-
-# cholera 0.9.1.9197
-
-- drop unused/deprecated 'weighted' argument in addEuclideanPath().
-
-
-# cholera 0.9.1.9196
-
-- use case IDs in casePumpEucl(case.set = "expected").
-
-
-# cholera 0.9.1.9195
-
-- amend euclideanAreaPolygons() in euclideanNominal().
-
-
-# cholera 0.9.1.9194
-
-- amend case number computation in euclideanNominal().
-
-
-# cholera 0.9.1.9193
-
-- add check for add.pumps argument in neighborhoodVoronoi() plot methods.
-
-
-# cholera 0.9.1.9192
-
-- add/set plot.voronoi_nominal(add.pumps = TRUE).
-
-
-# cholera 0.9.1.9191
-
-- amend/fix titles in neighborhoodVoronoi() plot methods.
-
-
-# cholera 0.9.1.9190
-
-- check delaunay.voronoi earlier in neighborhoodVoronoi() plot methods.
-
-
-# cholera 0.9.1.9189
-
-- fix location in plot.voronoi_nominal().
-
-
-# cholera 0.9.1.9188
-
-- add manual fix for traveling salesman solution for nominal Snow neighborhood.
-
-
-# cholera 0.9.1.9187
-
-- add pearl.string.snow.
-
-
-# cholera 0.9.1.9186
-
-- amend/use case IDs in simulateFatalities().
-
-
-# cholera 0.9.1.9185
-
-- amend code for "area.points" and "area.polygons" types in plot.walking().
-- row.names for latlong and case IDs for nominal.
-
-
-# cholera 0.9.1.9184
-
-- set plot.walking(type = "area.points").
-
-
-# cholera 0.9.1.9183
-
-- specify regular.cases variables in pearlStringRadius().
-- use case IDs from regular.cases and export case IDs in peripheryCases().
-- use row.names for latlong and case IDs for nominal in travelingSalesman().
-
-
-# cholera 0.9.1.9182
-
-- add nominal.latlong prototype.
-
-
-# cholera 0.9.1.9181
-
-- add case IDs to regular.cases.
-
-
-# cholera 0.9.1.9180
-
-- add Positron and move Windows client tests into multiCore().
-
-
-# cholera 0.9.1.9179
-
-- add/use latlongEuclideanAreaPoints() and amend cex.
-
-
-# cholera 0.9.1.9178
-
-- set plot.walking(type = "area.polygons").
-
-
-# cholera 0.9.1.9177
-
-- restrict "area.polygons" fix to latlong = FALSE in plot.walking().
-
-
-# cholera 0.9.1.9176
-
-- fix URL for urlchecker::url_check().
-
-
-# cholera 0.9.1.9175
-
-- amend names for periphery.test in peripheryCases().
-
-
-# cholera 0.9.1.9174
-
-- update variables for pearlStringRadius() and travelingSalesman().
-
-
-# cholera 0.9.1.9173
-
-- amend Adam and Eve Court (p2) exception in neighborhoodWalking().
-
-
-# cholera 0.9.1.9172
-
-- update variables for peripheryCases(latlong = TRUE).
-
-
-# cholera 0.9.1.9171
-
-- clean code and change 'embed.anchor' to embed.anchors' in embedNodes().
-
-
-# cholera 0.9.1.9170
-
-- remove 'drop.isolates' argument in sohoGraph() and embedNodes().
-
-
-# cholera 0.9.1.9169
-
-- fix identification of nearest pump in neighborhoodWalking().
-
-
-# cholera 0.9.1.9168
-
-- amend variable names for latlong.regular.cases in latlongSimulateFatalities().
-
-
-# cholera 0.9.1.9167
-
-- amend latlong.sim.ortho.proj.
-
-
-# cholera 0.9.1.9166
-
-- amend latlong.regular.cases.
-
-
-# cholera 0.9.1.9165
-
-- amend latlong.ortho.pump and latlong.ortho.pump.vestry.
-
-
-# cholera 0.9.1.9164
-
-- add new latlongOrthoPump() prototype.
-
-
-# cholera 0.9.1.9163
-
-- set pump 14 location to "George Street" in pumps.vestry.
-
-
-# cholera 0.9.1.9162
-
-- use nominal pump locations in pumpData() and set pump 14 on "George Street".
-
-
-# cholera 0.9.1.9161
-
-- change 'embed.anchor' argument to 'embed.anchors' in sohoGraph().
-
-
-# cholera 0.9.1.9160
-
-- replace is.null() with is.na() for destination name in caseCaseEucl().
-
-
-# cholera 0.9.1.9159
-
-- amend destination name in caseCaseEucl() for landmarks.
-
-
-# cholera 0.9.1.9158
-
-- restore pump computation in euclideanPath(type = "cases").
-
-
-# cholera 0.9.1.9157
-
-- amend caseCaseEucl() for case.set = "expected".
-
-
-# cholera 0.9.1.9156
-
-- fix typos in landmarks.test in euclideanPath().
-
-
-# cholera 0.9.1.9155
-
-- amend caseCaseEucl() prototype for euclideanPath(case.set = "observed").
-
-
-# cholera 0.9.1.9154
-
-- compute pumps in euclideanPath() only if type %in% c(c("case-pump", "pumps")).
-
-
-# cholera 0.9.1.9153
-
-- rename anchors.only argument to anchor.anchor in euclideanPath().
-
-
-# cholera 0.9.1.9152
-
-- fix data.summary in caseCaseEucl().
-
-
-# cholera 0.9.1.9151
-
-- amend caseCaseEucl() prototype for only anchor cases.
-
-
-# cholera 0.9.1.9150
-
-- rename argument from 'unstacked' to 'anchors.only' in euclideanPath().
-
-
-# cholera 0.9.1.9149
-
-- use roxygen2 v.8.1.0.
-
-
-# cholera 0.9.1.9148
-
-- amend plot.walking_path() for multi-case nodes with case.set = "expected" & 
-  latlong = TRUE.
-
-
-# cholera 0.9.1.9147
-
-- amend longTitle() for case.set = "expected" & latlong = TRUE.
-
-
-# cholera 0.9.1.9146
-
-- change origin to origin.data in arrowData().
-
-
-# cholera 0.9.1.9145
-
-- fix origin data in arrowData(latlong = TRUE) in milePosts().
-
-
-# cholera 0.9.1.9144
-
-- amend 'fatality' and 'fatality.ortho' for case.set == "expected" in 
-  plot.walking_path().
-  
-
-# cholera 0.9.1.9143
-
-- amend mapDataRange().
-
-
-# cholera 0.9.1.9142
-
-- amend milePosts(latlong = TRUE).
-
-
-# cholera 0.9.1.9141
-
-- amend embedNodes(latlong = TRUE).
-
-
-# cholera 0.9.1.9140
-
-- amend caseCaseEucl() prototype.
-
-
-# cholera 0.9.1.9139
-
-- amend longTitle() arguments in plot.euclidean_path().
-
-
-# cholera 0.9.1.9138
-
-- use orgnDstn() and add landmarks.test in euclideanPath().
-
-
-# cholera 0.9.1.9137
-
-- remove 'weighted' and add 'unstacked' argument in euclideanPath().
-
-
-# cholera 0.9.1.9136
-
-- amend caseCase() for case.set = "expected".
-- archive multipleCaseNode().
-
-
-# cholera 0.9.1.9135
-
-- fix origin/destination points/labels for case.set = "expected" in 
-  plot.walking_path().
-
-
-# cholera 0.9.1.9134
-
-- amend walkingPath() for caseCase() prototype.
-
-
-# cholera 0.9.1.9133
-
-- amend plot.walking_path() for caseCase() prototype.
-
-
-# cholera 0.9.1.9132
-
-- add new caseCase() prototype.
-
-
-# cholera 0.9.1.9131
-
-- fix mapDataRange() computation.
-
-
-# cholera 0.9.1.9130
-
-- add new mapDataRange() prototype.
-
-
-# cholera 0.9.1.9129
-
-- add new longTitle() prototype.
-
-
-# cholera 0.9.1.9128
-
-- fix data.summary error in mapDataRange().
-
-
-# cholera 0.9.1.9127
-
-- replace 'type' argument with 'case.set' in addCase().
-- fix expected cases in addCase().
-
-
-# cholera 0.9.1.9126
-
-- replace observed = TRUE with case.set = "observed" in caseLocator().
-- fix expected cases in caseLocator().
-
-
-# cholera 0.9.1.9125
-
-- make 'highlight.segment' in caseLocator() generally available.
-
-
-# cholera 0.9.1.9124
-
-- add new caseCase() prototype.
-
-
-# cholera 0.9.1.9123
-
-- add/use orgnDstn().
-
-
-# cholera 0.9.1.9122
-
-- amend stop()'s in validateCase().
-
-
-# cholera 0.9.1.9121
-
-- amend stop() and code for character IDs in validateCase().
-
-
-# cholera 0.9.1.9120
-
-- set validateCase(case.set = "observed") and amend named landmarks code.
-
-
-# cholera 0.9.1.9119
-
-- remove 'include.landmarks' argument from caseCaseEucl().
-- add/amend St James Workhouse code.
-- exclude landmarks when euclideanPath(destination = NULL).
-
-
-# cholera 0.9.1.9118
-
-- amend landmark "Square"(s) in plot.euclidean_path().
-
-
-# cholera 0.9.1.9117
-
-- add identical origin and destination stop() in euclideanPath().
-- remove case.set = "expected" convenience fix.
-
-
-# cholera 0.9.1.9116
-
-- fix caseCase() for walkingPath(destination = NULL).
-
-
-# cholera 0.9.1.9115
-
-- update roxygen2 version to "8.0.0".
-
-
-# cholera 0.9.1.9114
-
-- fix coincident case 369 and landmark 1019 (St James Workhouse) in caseCase().
-
-
-# cholera 0.9.1.9113
-
-- amend and reformat stop()'s in validateCase().
-
-
-# cholera 0.9.1.9112
-
-- fix "last-mile" arrow in plot.walking_path() and milePosts().
-
-
-# cholera 0.9.1.9111
-
-- amend caseCase() and add case.set argument.
-
-
-# cholera 0.9.1.9110
-
-- format pumpPump().
-
-
-# cholera 0.9.1.9109
-
-- include landmarks in casePump().
-
-
-# cholera 0.9.1.9108
-
-- remove coincident nodes from edges data frame.
-
-
-# cholera 0.9.1.9107
-
-- fix computation of paths for walkingPath(weighted = FALSE).
-
-
-# cholera 0.9.1.9106
-
-- allow coincident nodes in nodes data frame.
-
-
-# cholera 0.9.1.9105
-
-- add exception for sohoGraph(embed.pumps = TRUE) output.
-
-
-# cholera 0.9.1.9104
-
-- enable multiple cores for distances in embedNodes().
-
-
-# cholera 0.9.1.9103
-
-- add/set walkingPath(multi.core = FALSE).
-
-
-# cholera 0.9.1.9102
-
-- add/set sohoGraph(multi.core = FALSE) for embedNodes() - for 
-  case.set = "expected".
-
-
-# cholera 0.9.1.9101
-
-- amend stop() message in validateCase().
-
-
-# cholera 0.9.1.9100
-
-- amend euclideanAreaPoints() for case.set = "expected".
-
-
-# cholera 0.9.1.9099
-
-- amend euclideanStar() for case.set = "expected".
-
-
-# cholera 0.9.1.9098
-
-- amend plot.euclidean_path() for case.set = "expected".
-- amend caseCaseEucl().
-- amend validateCase(case.set = "expected").
-
-
-# cholera 0.9.1.9097
-
-- add/set latlongSimulateFatalities(recompute.regular.cases = FALSE).
-
-
-# cholera 0.9.1.9096
-
-- archive simulateFatalitiesB().
-
-
-# cholera 0.9.1.9095
-
-- add new simulateFatalities() prototype.
-
-
-# cholera 0.9.1.9094
-
-- (temporarily) amend case IDs in latlong.sim.ortho.proj.
-
-
-# cholera 0.9.1.9093
-
-- amend euclideanNominal(brute.force = TRUE).
-
-
-# cholera 0.9.1.9092
-
-- export classifierAudit() and its generic methods.
-
-
-# cholera 0.9.1.9091
-
-- amend georeferenced data prototypes.
-
-
-# cholera 0.9.1.9090
-
-- amend Time Series vignette.
-
-
-# cholera 0.9.1.9089
-
-- add/set dataset = NULL and move 'statistic' and 'vestry' to timeSeries().
-- amend plot.time_series().
-
-
-# cholera 0.9.1.9088
-
-- amend plot.time_series() and pumpHandle().
-
-
-# cholera 0.9.1.9087
-
-- remove 'ggplot2' code from timeSeries() - minimize package dependencies.
-
-
-# cholera 0.9.1.9086
-
-- add new timeSeries() and plot.time_series() prototypes.
-
-
-# cholera 0.9.1.9085
-
-- restore oxfordWeather() and oxford.weather data.
-
-
-# cholera 0.9.1.9084
-
-- amend/fix streetLength(latlong = TRUE).
-
-
-# cholera 0.9.1.9083
-
-- amend argument values in shape::Arrowhead().
-
-
-# cholera 0.9.1.9082
-
-- use more accurate data.summary and path.data object names.
-- use shape::Arrowhead() for mileposts in euclideanPath().
-
-
-# cholera 0.9.1.9081
-
-- use more accurate data.summary and path.data object names.
-- amend drawPath() syntax.
-- amend milePosts().
-- use shape::Arrowhead() for mileposts in walkingPath() (zero-length arrow fix).
-
-
-# cholera 0.9.1.9080
-
-- export addFrame().
-
-
-# cholera 0.9.1.9079
-
-- amend/restore ":" for polygon.err outliers in in plot.walking().
-
-
-# cholera 0.9.1.9078
-
-- set pump ID to integer in latlong.ortho.pump.vestry, ortho.proj.pump.vestry 
+# cholera 0.10.0
+
+## Data Changes
+
+* amend georeferenced data prototypes.
+* rename fatalities.address to fatalities.anchor.
+* add plague.pit.segments.
+* rename latlong.ortho.addr to latlong.ortho.anchor.
+* add anchor 237 to segment "141-1" to caseRoadClassificationFix() for latlong.
+* set pump ID to integer in latlong.ortho.pump.vestry, ortho.proj.pump.vestry 
   and pumps.vestry.
-
-
-# cholera 0.9.1.9077
-
-- allow NAs in midpointLatlong() for neighborhoodWalking(case.set = "expected").
-
-
-# cholera 0.9.1.9076
-
-- amend code for polygon.err outliers in in plot.walking().
-
-
-# cholera 0.9.1.9075
-
-- set 'pump' to numeric for neighborhoodWalking(vestry = FALSE).
-
-
-# cholera 0.9.1.9074
-
-- use manual outliers rather than vonNeumannFilter() in plot.walking().
-- add polygonVertexOutliers().
-- archive cardinalDistances() and vonNeumannFilter().
-
-
-# cholera 0.9.1.9073
-
-- add/use vonNeumannFilter() prototype.
-
-
-# cholera 0.9.1.9072
-
-- add cardinalDistances().
-
-
-# cholera 0.9.1.9071
-
-- copyedit georeferencing vignette.
-
-
-# cholera 0.9.1.9070
-
-- draft georeferencing vignette.
-
-
-# cholera 0.9.1.9069
-
-- add/set geoAudit(filtered = TRUE).
-
-
-# cholera 0.9.1.9068
-
-- add geoAudit().
-
-
-# cholera 0.9.1.9067
-
-- amend latlong.ortho.anchor for amended caseRoadClassificationFix().
-
-
-# cholera 0.9.1.9066
-
-- add anchor 237 to segment "141-1" to caseRoadClassificationFix() for latlong.
-
-
-# cholera 0.9.1.9065
-
-- set col = "black" with addFrame().
-
-
-# cholera 0.9.1.9064
-
-- use invisible() in writeGPKG().
-
-
-# cholera 0.9.1.9063
-
-- amend GeoPackage latlong coordinates.
-
-
-# cholera 0.9.1.9062
-
-- fix title in plot.euclideanLatlong().
-
-
-# cholera 0.9.1.9061
-
-- add/set plot.snow(snow.cases = FALSE, data.summary = TRUE).
-
-
-# cholera 0.9.1.9060
-
-- fix plot.snow() for latlong = TRUE; add/set neighborhoodSnow(vestry = FALSE).
-
-
-# cholera 0.9.1.9059
-
-- archive snowMap.latlong().
-
-
-# cholera 0.9.1.9058
-
-- exclude "Map Frame" from addRoads().
-
-
-# cholera 0.9.1.9057
-
-- amend geoCartesian() coordinates in latlong.regular.cases and 
-  latlong.sim.ortho.proj.
-
-
-# cholera 0.9.1.9056
-
-- amend geoCartesian() coordinates in latlong.ortho.pump and 
-  latlong.ortho.pump.vestry  
-
-
-# cholera 0.9.1.9055
-
-- add/restore latlongOrthoPump().
-
-
-# cholera 0.9.1.9054
-
-- use legend() with named pumps in plot.walking().
-
-
-# cholera 0.9.1.9053
-
-- use legend() with named pumps in plot.voronoi_nominal() and 
-  plot.voronoi_latlong().
-
-
-# cholera 0.9.1.9052
-
-- use exception for pump.select with pump names in euclideanLatlong() and 
-  euclideanNominal().
-  
-
-# cholera 0.9.1.9051
-
-- add summary.euclideanLatlong().
-
-
-# cholera 0.9.1.9050
-
-- use legend() with named pumps in plot.euclidean() and plot.euclideanLatlong().
-
-
-# cholera 0.9.1.9049
-
-- add shortPostfix().
-
-
-# cholera 0.9.1.9048
-
-- amend stop() warnings and clean code in addVoronoi().
-
-
-# cholera 0.9.1.9047
-
-- amend stop() warnings and clean code in addDelaunay().
-
-
-# cholera 0.9.1.9046
-
-- add/amend stop() warnings in addDelaunay().
-
-
-# cholera 0.9.1.9045
-
-- fix latlongVoronoiVertices() for 2 selected pumps.
-
-
-# cholera 0.9.1.9044
-
-- add stop() warnings to voronoiPolygons().
-
-
-# cholera 0.9.1.9043
-
-- add latlongOrthoAnchor().
-
-
-# cholera 0.9.1.9042
-
-- replace "addr" with "anchor".
-
-
-# cholera 0.9.1.9041
-
-- rename latlong.ortho.addr to latlong.ortho.anchor and use GPKG coordinates.
-
-
-# cholera 0.9.1.9040
-
-- add streetNames() to error message in streetNameLocator().
-
-
-# cholera 0.9.1.9039
-
-- use prototype GPKG longitude and latitude in Dodson & Tobler data.
-
-
-# cholera 0.9.1.9038
-
-- include path argument in functions in writeGPKG() loop.
-
-
-# cholera 0.9.1.9037
-
-- add "plague.pit.segments" to linestring.segs in latlongCoordinatesGPKG().
-
-
-# cholera 0.9.1.9036
-
-- add writeGPKG().
-
-
-# cholera 0.9.1.9035
-
-- amend data.sets in latlongGPKG().
-
-
-# cholera 0.9.1.9034
-
-- add/set *GPKG(write.gpkg = TRUE) - translator functions.
-
-
-# cholera 0.9.1.9033
-
-- update latlongCoordinatesGPKG().
-
-
-# cholera 0.9.1.9032
-
-- fix landmarkGPKG() output.
-
-
-# cholera 0.9.1.9031
-
-- add landmarkGPKG() and landmarkSquareGPKG().
-
-
-# cholera 0.9.1.9030
-
-- add plagueGPKG() and plagueSegmentGPKG(); amend latlongCoordinatesGPKG().
-
-
-# cholera 0.9.1.9029
-
-- add plaguePitSegments() and plague.pit.segments.
-
-
-# cholera 0.9.1.9028
-
-- archive latlong PDF functions.
-
-
-# cholera 0.9.1.9027
-
-- use cholera::fatalities.anchor in geoCartesian().
-
-
-# cholera 0.9.1.9026
-
-- use cholera::fatalities.anchor in addCase().
-
-
-# cholera 0.9.1.9025
-
-- add latlongGPKG().
-
-
-# cholera 0.9.1.9024
-
-- archive old orthogonalProjectionFatalities().
-
-
-# cholera 0.9.1.9023
-
-- rename fatalities.address to fatalities.anchor.
-
-
-# cholera 0.9.1.9022
-
-- use cholera::fatalities.anchor and updated GPKGs in snowMap.latlong().
-
-
-# cholera 0.9.1.9021
-
-- rename frameGPKG() to mapFrameSegmentGPKG() and add new frameGPKG().
-
-
-# cholera 0.9.1.9020
-
-- add latlongCoordinatesGPKG().
-
-
-# cholera 0.9.1.9019
-
-- rename roadGPKG() to roadSegmentGPKG() and add new roadGPKG().
-
-
-# cholera 0.9.1.9018
-
-- add unstackedGPKG().
-
-
-# cholera 0.9.1.9017
-
-- add snowMap.latlong() prototype.
-
-
-# cholera 0.9.1.9016
-
-- use cholera::roads in addRoads() and addFrame().
-
-
-# cholera 0.9.1.9015
-
-- add mapFrameGPKG().
-
-
-# cholera 0.9.1.9014
-
-- amend file.nm in pumpsGPKG(vestry = TRUE) for QGIS bug.
-
-
-# cholera 0.9.1.9013
-
-- use drop = FALSE in fatalitiesGPKG().
-- remove append argument from *GPKG()'s.
-
-
-# cholera 0.9.1.9012
-
-- add *GPKG() prototypes.
-
-
-# cholera 0.9.1.9011
-
-- restore streetNameLocator(cases = NULL) code.
-
-
-# cholera 0.9.1.9010
-
-- fix streetNameLocator(cases = NULL).
-
-
-# cholera 0.9.1.9009
-
-- add diagnostic plot code and amend code in latlongCoordinates().
-
-
-# cholera 0.9.1.9008
-
-- add/set sohoGraph(ellipsoid = "WGS") placeholder.
-
-
-# cholera 0.9.1.9007
-
-- add/set snowMap(road.col = "gray").
-
-
-# cholera 0.9.1.9006
-
-- add/set embedNodes(ellipsoid = "WGS").
-
-
-# cholera 0.9.1.9005
-
-- add diagnostic plot code to partitionAddresses().
-
-
-# cholera 0.9.1.9004
-
-- add thresholdAddressData() and amend thresholdAddressGraph().
-
-
-# cholera 0.9.1.9003
-
-- enable streetNumberLocator(token = "id").
-
-
-# cholera 0.9.1.9002
-
-- enable streetNameLocator(token = "id").
-
-
-# cholera 0.9.1.9001
+* restore oxford.weather data.
+* set pump 14 on "George Street".
+* amend latlong.regular.cases, latlong.ortho.pumpk latlong.ortho.pump.vestry, 
+  and latlong.sim.ortho.proj.
+* add case IDs to regular.cases.
+* add nominal.latlong prototype.
+* add pearl.string.snow.
+* add pearl.string.snow.latlong.
+* archive rectangle.filter.
+
+## Documentation
+
+* amend Time Series vignette.
+
+## Function Changes
 
 * add print.snow() and summary.snow().
+* enable streetNameLocator(token = "id").
+* enable streetNumberLocator(token = "id").
+* add thresholdAddressData() and amend thresholdAddressGraph().
+* add diagnostic plot code to partitionAddresses().
+* add/set embedNodes(ellipsoid = "WGS").
+* add/set sohoGraph(ellipsoid = "WGS") placeholder.
+* add .GPKG() prototypes.
+* use drop = FALSE in fatalitiesGPKG().
+* amend file.nm in pumpsGPKG(vestry = TRUE) for QGIS bug.
+* add latlongCoordinatesGPKG().
+* add latlongGPKG().
+* add writeGPKG().
+* archive latlong PDF functions.
+* add plaguePitSegments()
+* add streetNames() to error message in streetNameLocator().
+* add latlongOrthoAnchor().
+* add stop() warnings to voronoiPolygons().
+* add/amend stop() warnings in addDelaunay() and addVoronoi().
+* add shortPostfix().
+* add summary.euclideanLatlong().
+* add geoAudit().
+* add polygonVertexOutliers().
+* allow NAs in midpointLatlong() for neighborhoodWalking(case.set = "expected").
+* restore oxfordWeather()
+* amend timeSeries().
+* export classifierAudit() and its generic methods.
+* amend euclideanNominal(brute.force = TRUE).
+* amend simulateFatalities().
+* add/set latlongSimulateFatalities(recompute.regular.cases = FALSE).
+* amend validateCase(case.set = "expected").
+* amend caseCaseEucl().
+* add exception for sohoGraph(embed.pumps = TRUE) output.
+* allow coincident nodes (e.g., case and landmark) in embedNodes().
+* fix computation of paths for walkingPath(weighted = FALSE).
+* include landmarks in casePump().
+* exclude landmarks when euclideanPath(destination = NULL).
+* add/use orgnDstn() in walkingPath().
+* replace observed = TRUE with case.set = "observed" in caseLocator().
+* replace 'type' argument with 'case.set' in addCase().
+* archive multipleCaseNode().
+* remove 'weighted' and add 'unstacked' argument in euclideanPath().
+* amend embedNodes(latlong = TRUE).
+* amend milePosts(latlong = TRUE).
+* rename argument from 'unstacked' to 'anchors.only' in euclideanPath().
+* amend caseCaseEucl() prototype for only anchor cases.
+* rename anchors.only argument to anchor.anchor in euclideanPath().
+* compute pumps in euclideanPath() only if type %in% c(c("case-pump", "pumps")).
+* amend destination name in caseCaseEucl() for landmarks.
+* use nominal pump locations in pumpData().
+* amend latlongOrthoPump().
+* remove 'drop.isolates' argument in sohoGraph() and embedNodes().
+* amend Adam and Eve Court (p2) exception in neighborhoodWalking().
+* restrict "area.polygons" fix to latlong = FALSE in plot.walking().
+* add/use latlongEuclideanAreaPoints() and amend cex.
+* add Positron and move Windows client tests into multiCore().
+* specify regular.cases variables in pearlStringRadius().
+* use case IDs from regular.cases and export case IDs in peripheryCases().
+* use row.names for latlong and case IDs for nominal in travelingSalesman().
+* amend code for "area.points" and "area.polygons" types in plot.walking().
+* amend/use case IDs in simulateFatalities().
+* add manual fix for traveling salesman solution for nominal Snow neighborhood.
+* add/set plot.voronoi_nominal(add.pumps = TRUE).
+* drop unused/deprecated 'weighted' argument in addEuclideanPath().
+* remove isoPoints() and isoVertices() prototypes.
+* add manual fix for traveling salesman solution for latlong Snow neighborhood.
+* archive rectangleFilter().
+* amend output of pumpCase.euclideanLatlong().
+* add pumpCase.snow().
 
+## Graphic Changes
 
-# cholera 0.9.1.9000
+* add/set snowMap(road.col = "gray").
+* use legend() with named pumps in plot.euclidean() and plot.euclideanLatlong().
+* use legend() with named pumps in plot.voronoi_nominal() and 
+  plot.voronoi_latlong().
+* use legend() with named pumps in plot.walking().
+* exclude "Map Frame" from addRoads().
+* set col = "black" with addFrame().
+* amend plot.time_series().
+* amend plot.euclidean_path() for case.set = "expected".
+* amend euclideanStar() for case.set = "expected".
+* amend euclideanAreaPoints() for case.set = "expected".
+* amend 'highlight.segment' in caseLocator().
+* amend longTitle().
 
-* edit README and cholera-package.R.
+## Fixes
+
+* fix streetNameLocator(cases = NULL).
+* fix latlongVoronoiVertices() for 2 selected pumps.
+* fix plot.snow() for latlong = TRUE.
+* fix title in plot.euclideanLatlong().
+* use shape::Arrowhead() for mileposts in walkingPath() (zero-length arrows).
+* use shape::Arrowhead() for mileposts in euclideanPath().
+* amend/fix streetLength(latlong = TRUE).
+* fix "last-mile" arrow in plot.walking_path() and milePosts().
+* fix coincident case 369 and landmark 1019 (St James Workhouse) in caseCase().
+* fix data.summary error in mapDataRange().
+* fix origin data in arrowData(latlong = TRUE) in milePosts().
+* fix typos in landmarks.test in euclideanPath().
+* replace is.null() with is.na() for destination name in caseCaseEucl().
+* fix identification of nearest pump in neighborhoodWalking().
+* fix location in plot.voronoi_nominal().
+* amend/fix titles in neighborhoodVoronoi() plot methods.
+* set squareCenter(latlong = TRUE) for addLandmarkSquares(latlong = TRUE).
+* fix alters with p.sel in nearestPump(latlong = TRUE). PR #1074.
+* amend class "euclidean_latlong" to "euclideanLatlong" in pumpCase().
 
 
 # cholera 0.9.1
