@@ -36,4 +36,4 @@ VignetteBuilder: knitr
 Roxygen: list(old_usage = TRUE)
 Encoding: UTF-8
 Language: en-US
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
