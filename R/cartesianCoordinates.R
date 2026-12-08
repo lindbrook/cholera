@@ -19,55 +19,98 @@ cartesianCoordinates <- function(latlong = FALSE) {
 		x.len <- geosphere::distGeo(c(h$lon, origin$lat), origin)
 		y.len <- geosphere::distGeo(c(origin$lon, h$lat), origin)
 
-		coords <- do.call(rbind, parallel::mclapply(dat$case, function(case) {
-	    tmp <- dat[dat$case == case, c("lon", "lat")]
-	    x.proj <- c(tmp$lon, origin$lat)
-	    y.proj <- c(origin$lon, tmp$lat)
-	    m.lon <- 100 * geosphere::distGeo(y.proj, tmp) / x.len
-	    m.lat <- 100 * geosphere::distGeo(x.proj, tmp) / y.len
-	    data.frame(id = case, x = m.lon, y = m.lat)
-		}, mc.cores = parallel::detectCores()))
+		id <- match(dat$case, unique(dat$case))
+	  f <- structure(id, levels = as.character(seq_along(id)), class = "factor")
+	  	  
+	  lons <- split.default(dat$lon, f)
+	  lats <- split.default(dat$lat, f)
+	  coords <- lapply(seq_along(lons), function(i) c(lons[[i]], lats[[i]]))
+	  
+	  lon.cartesian <- vapply(seq_along(lats), function(i) {
+	    y.proj <- c(origin$lon, lats[[i]])
+	    100 * geosphere::distGeo(y.proj, coords[[i]]) / x.len
+	  }, numeric(1L))
+	  
+	  lat.cartesian <- vapply(seq_along(lons), function(i) {
+	    x.proj <- c(lons[[i]], origin$lat)
+	    100 * geosphere::distGeo(x.proj, coords[[i]]) / y.len
+	  }, numeric(1L))
+	  
+	  out <- data.frame(id = dat$case, x = lon.cartesian, y = lat.cartesian)
 	
 	} else {
 	  dat <- cholera::regular.cases
-
-		origin <- data.frame(x = min(cholera::roads$x),
-												 y = min(cholera::roads$y))
-		
-		h <- data.frame(x = max(cholera::roads$x),
-									  y = max(cholera::roads$y))
+		origin <- data.frame(x = min(cholera::roads$x), y = min(cholera::roads$y))
+		h <- data.frame(x = max(cholera::roads$x), y = max(cholera::roads$y))
 		
 		D <- rbind(origin, h)
 		x.len <- max(D$x) - min(D$x)
 		y.len <- max(D$y) - min(D$y)
 		
-		coords <- do.call(rbind, parallel::mclapply(dat$case, function(case) {
-	    tmp <- dat[dat$case == case, c("x", "y")]
-	    x.proj <- 100 * (tmp$x - origin$x) / x.len
-	    y.proj <- 100 * (tmp$y - origin$y) / y.len
-	    data.frame(id = case, x = x.proj, y = y.proj)
-	  }, mc.cores = parallel::detectCores()))
+	  id <- match(dat$case, unique(dat$case))
+	  f <- structure(id, levels = as.character(seq_along(id)), class = "factor")
+	  
+	  xs <- split.default(dat$x, f)
+	  ys <- split.default(dat$y, f)
+	  
+	  x.cartesian <- vapply(xs, function(coord) {
+	    100 * (coord - origin$x) / x.len
+	  }, numeric(1L))
+
+	  y.cartesian <- vapply(ys, function(coord) {
+	    100 * (coord - origin$y) / y.len
+	  }, numeric(1L))
+	  
+	  out <- data.frame(id = dat$case, x = x.cartesian, y = y.cartesian)
 	}
-	coords
+  out
 }
 
-# nom <- cholera:::cartesianCoordinates()
-# geo <- cholera:::cartesianCoordinates(latlong = TRUE)
+#' @param multi.core Logical or Numeric. \code{TRUE} uses \code{parallel::detectCores()}. \code{FALSE} uses one, single core. You can also specify the number logical cores. See \code{vignette("Parallelization")} for details.
 
-# ds <- parallel::mclapply(nom$id, function(id) {
-#   nom.tmp <- nom[nom$id == id, c("x", "y")]
-  
-#   d <- vapply(geo$id, function(g.id) {
-#     stats::dist(rbind(nom.tmp, geo[geo$id == g.id, c("x", "y")]))
-#   }, numeric(1L))
-  
-#   sel <- which.min(d)
-#   data.frame(nom.case = id, geo.case = geo$id[sel], d = d[sel])
-# }, mc.cores = parallel::detectCores())
+nominal_latlong <- function(multi.core = 4L) {
+	cores <- multiCore(multi.core)
+	nom <- cartesianCoordinates()
+	geo <- cartesianCoordinates(latlong = TRUE)
 
-#      user    system   elapsed 
-# 52829.411  1077.193  6631.613 
+	nom.id <- match(nom$id, unique(nom$id))
+	geo.id <- match(geo$id, unique(geo$id))
 
-# nominal.latlong <- do.call(rbind, ds)
+	nom.f <- structure(nom.id, levels = as.character(seq_along(nom.id)),
+		class = "factor")
+	geo.f <- structure(geo.id, levels = as.character(seq_along(geo.id)),
+		class = "factor")
+
+	nom.xs <- split.default(nom$x, nom.f)
+	nom.ys <- split.default(nom$y, nom.f)
+	geo.xs <- split.default(geo$x, geo.f)
+	geo.ys <- split.default(geo$y, geo.f)
+
+	nom.coords <- lapply(seq_along(nom.xs), function(i) {
+	  c(nom.xs[[i]], nom.ys[[i]])
+	})
+
+	geo.coords <- lapply(seq_along(geo.xs), function(i) {
+	  c(geo.xs[[i]], geo.ys[[i]])
+	})
+
+	ds <- parallel::mclapply(nom.coords, function(noms) {
+		vapply(geo.coords, function(geos) {
+	    stats::dist(rbind(noms, geos))
+	  }, numeric(1L))
+	}, mc.cores = cores)
+
+	min.id <- vapply(ds, function(d) which.min(d), integer(1L))
+
+	min.id.dist <- vapply(seq_along(ds), function(i) {
+	  ds[[i]][min.id[i]]
+	}, numeric(1L))
+
+	data.frame(nom.case = nom$id, geo.case = geo$id[min.id], d = min.id.dist)
+}
+
+# nominal.latlong <- cholera:::nominal_latlong(multi.core = TRUE)
+#     user   system  elapsed
+# 3150.989   15.402  325.992
 # usethis::use_data(nominal.latlong)
 # usethis::use_data(nominal.latlong, overwrite = TRUE)
