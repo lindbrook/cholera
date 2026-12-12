@@ -67,6 +67,7 @@ cartesianCoordinates <- function(latlong = FALSE) {
 }
 
 #' @param multi.core Logical or Numeric. \code{TRUE} uses \code{parallel::detectCores()}. \code{FALSE} uses one, single core. You can also specify the number logical cores. See \code{vignette("Parallelization")} for details.
+#' @noRd
 
 nominal_latlong <- function(multi.core = 4L) {
 	cores <- multiCore(multi.core)
