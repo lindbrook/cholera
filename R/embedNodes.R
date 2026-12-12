@@ -6,7 +6,7 @@
 #' @param embed.landmarks Logical or Numeric. Embed all or selected landmarks into road network.
 #' @param embed.pumps Logical or Numeric. Embed all or selected pumps into road network.
 #' @param latlong Logical or Numeric. Use estimated longitude and latitude.
-#' @param ellipsoid Character. "WGS" for WGS-84 or "BNG" for British National Gride (i.e., Airy 1830).
+#' @param ellipsoid Character. "WGS" for WGS-84 or "BNG" for British National Grid (i.e., Airy 1830).
 #' @param cores. Integer or Numeric. Number of cores.
 #' @importFrom geosphere distGeo
 #' @noRd
@@ -40,27 +40,13 @@ embedNodes <- function(vestry = FALSE, case.set = "observed",
   if (latlong) {
     col.sel <- c(paste0(nom.vars, 1), paste0(nom.vars, 2))
     road.edges <- road.edges[, !names(road.edges) %in% col.sel]
-    
     road.edges$node1 <- paste0(road.edges$lon1, "_&_", road.edges$lat1)
     road.edges$node2 <- paste0(road.edges$lon2, "_&_", road.edges$lat2)
-
-    road.edges$d <- vapply(seq_len(nrow(road.edges)), function(i) {
-      p1 <- road.edges[i, paste0(vars, 1)]
-      p2 <- road.edges[i, paste0(vars, 2)]
-      geosphere::distGeo(p1, p2, a = a, f = f)
-    }, numeric(1L))
-  
   } else {
     col.sel <- c(paste0(geo.vars, 1), paste0(geo.vars, 2))
     road.edges <- road.edges[, !names(road.edges) %in% col.sel]
-    
     road.edges$node1 <- paste0(road.edges$x1, "_&_", road.edges$y1)
     road.edges$node2 <- paste0(road.edges$x2, "_&_", road.edges$y2)
-
-    road.edges$d <- vapply(seq_len(nrow(road.edges)), function(i) {
-      stats::dist(rbind(stats::setNames(road.edges[i, paste0(vars, 1)], vars),
-                        stats::setNames(road.edges[i, paste0(vars, 2)], vars)))
-    }, numeric(1L))
   }
 
   edge.list <- road.edges[, c("node1", "node2")]
@@ -72,7 +58,7 @@ embedNodes <- function(vestry = FALSE, case.set = "observed",
     row.names = NULL)
   coords <- do.call(rbind, lapply(strsplit(road.nodes$node, "_&_"), as.numeric))
   coords <- stats::setNames(as.data.frame(coords), vars)
-  road.nodes <- data.frame(road.nodes, coords)
+  road.nodes <- cbind(road.nodes, coords)
 
   ## select data (cases, landmarks, or pumps) to insert into road network
 
@@ -290,54 +276,67 @@ embedNodes <- function(vestry = FALSE, case.set = "observed",
 
     edges <- do.call(rbind, lapply(embeds, function(x) x$edges))
 
-    # compute embedded segment lengths
+    ## re-compute embedded segment lengths after embedding
 
     if (latlong) {
       edges$node1 <- paste0(edges$lon1, "_&_", edges$lat1)
       edges$node2 <- paste0(edges$lon2, "_&_", edges$lat2)
-
-      if (cores == 1L) {
-        edges$d <- vapply(seq_len(nrow(edges)), function(i) {
-          p1 <- edges[i, c("lon1", "lat1")]
-          p2 <- edges[i, c("lon2", "lat2")]
-          geosphere::distGeo(p1, p2, a = a, f = f)
-        }, numeric(1L))
-      } else if (cores > 1L) {
-        edges$d <- unlist(parallel::mclapply(seq_len(nrow(edges)), function(i) {
-          p1 <- edges[i, c("lon1", "lat1")]
-          p2 <- edges[i, c("lon2", "lat2")]
-          geosphere::distGeo(p1, p2, a = a, f = f)
-        }, mc.cores = cores))
-      }
-      
     } else {
       edges$node1 <- paste0(edges$x1, "_&_", edges$y1)
       edges$node2 <- paste0(edges$x2, "_&_", edges$y2)
-
-      if (cores == 1L) {
-        edges$d <- vapply(seq_len(nrow(edges)), function(i) {
-          stats::dist(rbind(stats::setNames(edges[i, paste0(vars, 1)], vars),
-                            stats::setNames(edges[i, paste0(vars, 2)], vars)))
-        }, numeric(1L))
-      } else if (cores > 1L) {
-        edges$d <- unlist(parallel::mclapply(seq_len(nrow(edges)), function(i) {
-          stats::dist(rbind(stats::setNames(edges[i, paste0(vars, 1)], vars),
-                            stats::setNames(edges[i, paste0(vars, 2)], vars)))
-        }, mc.cores = cores))
-      }
     }
 
-    ## compute "embedded" road network (cases, landmarks, and/or pumps)
+    ## re-compute "embedded" road network (cases, landmarks, and/or pumps)
     
     no.embeds <- road.edges[!road.edges$id %in% obs.segs, ]
     no.embeds$id2 <- paste0(no.embeds$id, "a")
+
+    if (latlong) {
+      no.vars <- c("street", "id", "name", "lon1", "lat1", "lon2", "lat2",
+        "id2", "node1", "node2") 
+    } else {
+      no.vars <- c("street", "id", "name", "x1", "y1", "x2", "y2", "id2",
+        "node1", "node2")    
+    }
     
-    edges <- rbind(edges, no.embeds)  
+    no.embeds <- no.embeds[, no.vars]
+    
+    edges <- rbind(edges, no.embeds)
     edge.list <- edges[, c("node1", "node2")]
     g <- igraph::graph_from_data_frame(edge.list, directed = FALSE)
     # plot(g, vertex.label = NA, vertex.size = 2)
     
-    ## extract "embedded" nodes of road network
+    ## compute edge length (road segment distance)
+
+    id <- match(edges$id2, unique(edges$id2))
+    fctr <- structure(id, levels = as.character(seq_along(id)),
+      class = "factor")
+
+    if (latlong) {
+      lon1 <- split.default(edges$lon1, fctr)
+      lat1 <- split.default(edges$lat1, fctr)
+      lon2 <- split.default(edges$lon2, fctr)
+      lat2 <- split.default(edges$lat2, fctr)
+
+      edges$d <- vapply(seq_along(fctr), function(i) {
+        p1 <- c(lon1[[i]], lat1[[i]])
+        p2 <- c(lon2[[i]], lat2[[i]])
+        geosphere::distGeo(p1, p2, a = a, f = f)
+      }, numeric(1L))
+    } else {
+      x1 <- split.default(edges$x1, fctr)
+      y1 <- split.default(edges$y1, fctr)
+      x2 <- split.default(edges$x2, fctr)
+      y2 <- split.default(edges$y2, fctr)
+
+      edges$d <- vapply(seq_along(fctr), function(i) {
+        p1 <- c(x1[[i]], y1[[i]])
+        p2 <- c(x2[[i]], y2[[i]])
+        stats::dist(rbind(p1, p2))
+      }, numeric(1L))
+    }
+    
+    ## extract nodes of "embedded" road network
 
     nodes <- do.call(rbind, lapply(embeds, function(x) x$nodes))
     sel <- nodes$case == 0 & nodes$land == 0 & nodes$pump == 0
