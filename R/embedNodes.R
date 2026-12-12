@@ -6,7 +6,7 @@
 #' @param embed.landmarks Logical or Numeric. Embed all or selected landmarks into road network.
 #' @param embed.pumps Logical or Numeric. Embed all or selected pumps into road network.
 #' @param latlong Logical or Numeric. Use estimated longitude and latitude.
-#' @param ellipsoid Character. "WGS" for WGS-84 or "BNG" for British National Gride (i.e., Airy 1830).
+#' @param ellipsoid Character. "WGS" for WGS-84 or "BNG" for British National Grid (i.e., Airy 1830).
 #' @param cores. Integer or Numeric. Number of cores.
 #' @importFrom geosphere distGeo
 #' @noRd
