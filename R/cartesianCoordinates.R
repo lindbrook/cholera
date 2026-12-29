@@ -115,3 +115,50 @@ nominal_latlong <- function(multi.core = 4L) {
 # 3150.989   15.402  325.992
 # usethis::use_data(nominal.latlong)
 # usethis::use_data(nominal.latlong, overwrite = TRUE)
+
+#' Plot normalized Cartesian coordinate map.
+#'
+#' @param add.landmarks Logical. Add landmarks.
+#' @return A base R graphics plot.
+#' @noRd
+
+cartesianCoordinateMap <- function(road.col = "black") {
+  dat <- cholera::roads[cholera::roads$name != "Map Frame", ]
+  # dat <- cholera::roads # range same as above
+  
+  origin <- data.frame(x = min(cholera::roads$x), y = min(cholera::roads$y))
+  max.max <- data.frame(x = max(cholera::roads$x), y = max(cholera::roads$y))
+  
+  D <- rbind(origin, max.max)
+  x.len <- max(D$x) - min(D$x)
+  y.len <- max(D$y) - min(D$y)
+  
+  id <- match(dat$id, unique(dat$id))
+  f <- structure(id, levels = as.character(seq_along(id)), class = "factor")
+  
+  xs <- split.default(dat$x, f)
+  ys <- split.default(dat$y, f)
+  
+  x.cartesian <- vapply(xs, function(coord) {
+    100 * (coord - origin$x) / x.len
+  }, numeric(1L))
+  
+  y.cartesian <- vapply(ys, function(coord) {
+    100 * (coord - origin$y) / y.len
+  }, numeric(1L))
+  
+  # 100 * (max.max$x - origin$x) / x.len
+  # 100 * (max.max$y - origin$y) / y.len
+  
+  rds <- data.frame(id = dat$id, street = dat$street, x = x.cartesian,
+    y = y.cartesian)
+  
+  vars <- c("x", "y")
+  
+  plot(rds[, vars], pch = NA, asp = 1)
+  points(0, 0, pch = 0, col = "red")
+  points(100, 100, pch = 0, col = "red")
+  invisible(lapply(rds$street, function(s) {
+    lines(rds[rds$street == s, vars], col = col)
+  }))
+}
