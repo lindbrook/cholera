@@ -286,7 +286,7 @@ functions.
 
 [Kernel Density
 Plot](https://github.com/lindbrook/cholera/blob/master/docs/vignettes/kernel.density.md)
-discusses the the syntax of `addKernelDensity()`, which allows you to
+discusses the syntax of `addKernelDensity()`, which allows you to
 define “populations” and subsets of pumps. This syntax is used in many
 of the functions in ‘cholera’.
 
