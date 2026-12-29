@@ -1,3 +1,8 @@
+# cholera 0.10.0.9002
+
+- amend object names in cartesianCoordinates().
+
+
 # cholera 0.10.0.9001
 
 - add lower-level embedNodes().
