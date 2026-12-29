@@ -13,11 +13,11 @@ cartesianCoordinates <- function(latlong = FALSE) {
 		origin <- data.frame(lon = min(cholera::roads$lon),
 	                       lat = min(cholera::roads$lat))
 
-		h <- data.frame(lon = max(cholera::roads$lon),
-                    lat = max(cholera::roads$lat))
+		max.max <- data.frame(lon = max(cholera::roads$lon),
+			                    lat = max(cholera::roads$lat))
 		
-		x.len <- geosphere::distGeo(c(h$lon, origin$lat), origin)
-		y.len <- geosphere::distGeo(c(origin$lon, h$lat), origin)
+		x.len <- geosphere::distGeo(c(max.max$lon, origin$lat), origin)
+		y.len <- geosphere::distGeo(c(origin$lon, max.max$lat), origin)
 
 		id <- match(dat$case, unique(dat$case))
 	  f <- structure(id, levels = as.character(seq_along(id)), class = "factor")
@@ -41,9 +41,9 @@ cartesianCoordinates <- function(latlong = FALSE) {
 	} else {
 	  dat <- cholera::regular.cases
 		origin <- data.frame(x = min(cholera::roads$x), y = min(cholera::roads$y))
-		h <- data.frame(x = max(cholera::roads$x), y = max(cholera::roads$y))
+		max.max <- data.frame(x = max(cholera::roads$x), y = max(cholera::roads$y))
 		
-		D <- rbind(origin, h)
+		D <- rbind(origin, max.max)
 		x.len <- max(D$x) - min(D$x)
 		y.len <- max(D$y) - min(D$y)
 		
