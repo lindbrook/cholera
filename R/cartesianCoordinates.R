@@ -159,6 +159,6 @@ cartesianCoordinateMap <- function(road.col = "black") {
   points(0, 0, pch = 0, col = "red")
   points(100, 100, pch = 0, col = "red")
   invisible(lapply(rds$street, function(s) {
-    lines(rds[rds$street == s, vars], col = col)
+    lines(rds[rds$street == s, vars], col = road.col)
   }))
 }
