@@ -1,3 +1,8 @@
+# cholera 0.10.0.9004
+
+- fix typo in cartesianCoordinateMap().
+
+
 # cholera 0.10.0.9003
 
 - add cartesianCoordinateMap().
