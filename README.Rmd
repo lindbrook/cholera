@@ -168,7 +168,7 @@ The vignettes are available online at the links below.
 
 [voronoiPolygons(): Tiles, Triangles and Polygons](https://github.com/lindbrook/cholera/blob/master/docs/vignettes/tiles.polygons.md) focuses on the `voronoiPolygons()` function, which extracts the vertices of triangles (Delaunay triangulation) and tiles (Dirichelet or Voronoi tessellation) from `deldir::deldir()` for use with polygon() and other functions.
 
-[Kernel Density Plot](https://github.com/lindbrook/cholera/blob/master/docs/vignettes/kernel.density.md) discusses the the syntax of `addKernelDensity()`, which allows you to define "populations" and subsets of pumps. This syntax is used in many of the functions in 'cholera'.
+[Kernel Density Plot](https://github.com/lindbrook/cholera/blob/master/docs/vignettes/kernel.density.md) discusses the syntax of `addKernelDensity()`, which allows you to define "populations" and subsets of pumps. This syntax is used in many of the functions in 'cholera'.
 
 [Time Series](https://github.com/lindbrook/cholera/blob/master/docs/vignettes/time.series.md) discusses functions and data related to the aggregate time series fatalities data and the questions surrounding the effect of the removal of the handle from the Broad Street pump.
 
